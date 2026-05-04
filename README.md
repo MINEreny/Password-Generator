@@ -1,89 +1,36 @@
-# 🔐 Password Generator
+Password Generator 🔐
+A password generator that actually takes security seriously. Built with HTML, CSS, and JavaScript — uses crypto.getRandomValues() instead of Math.random(), so the randomness is cryptographically secure, not just "random enough."
 
-A **secure, customizable, and responsive password generator** built with **HTML, CSS, and JavaScript**.  
-This project allows users to generate strong passwords with dynamic options, copy functionality, and a live strength indicator.
+What it does
+You pick the length (anywhere from 4 to 50 characters), choose which character types to include, and hit generate. That's it.
+Character options:
 
----
+Lowercase (a–z)
+Uppercase (A–Z)
+Numbers (0–9)
+Symbols (!@#$...)
+Spaces
+Exclude duplicate characters
 
-## 📝 Features
+There's also a strength indicator that updates in real-time as you change your settings — it weighs both length and character variety, so it's not just counting characters.
 
-- **Dynamic Password Generation**
-  - Supports lowercase, uppercase, numbers, symbols, and spaces.
-  - Option to **exclude duplicate characters**.
-  - Adjustable password length (4–50 characters).
-  
-- **Password Strength Indicator**
-  - Visual indicator updates in real-time.
-  - Calculates strength based on length, character variety, and complexity.
-  
-- **Secure Randomness**
-  - Uses `crypto.getRandomValues()` for **cryptographically secure randomness**.
-  
-- **Copy to Clipboard**
-  - One-click copy feature.
-  - Provides visual feedback on success.
+How to run it
+Open index.html in any modern browser. No installs, no setup.
+To copy your password, either click the copy icon or just hit Ctrl + C.
 
-- **Responsive & Modern UI**
-  - Glassmorphism design with gradients.
-  - Mobile-friendly layout.
-  - Accessible with keyboard support and focus states.
+How the strength score works
 
----
+Length accounts for 40% of the score
+Character variety (lowercase, uppercase, numbers, symbols) accounts for the other 60%
 
-## ⚙️ How to Use
+Strength levels: Weak (below 40%) → Medium (40–70%) → Strong (70–100%)
 
-1. Open `index.html` in a modern browser.
-2. Adjust the **password length** using the slider.
-3. Select the desired **character types**:
-   - Lowercase (a–z)
-   - Uppercase (A–Z)
-   - Numbers (0–9)
-   - Symbols (!@#$)
-   - Spaces
-   - Exclude Duplicates
-4. Click **Generate Password**.
-5. Copy the password using the **copy icon** or `Ctrl + C`.
+A few things I want to add later
 
----
+Dark / light mode toggle
+Password history saved locally
+Custom pattern options (like pronounceable passwords)
 
-## 🚀 Technical Details
 
-- **Randomness**
-  - Uses `crypto.getRandomValues()` instead of `Math.random()` for stronger randomness.
-  
-- **Strength Calculation**
-  - Password length contributes to 40% of score.
-  - Character diversity (lowercase, uppercase, numbers, symbols) adds up to 60%.
-  - Strength levels:
-    - Weak: < 40%
-    - Medium: 40–70%
-    - Strong: 70–100%
-    
-- **Duplicate Handling**
-  - If "Exclude Duplicates" is selected, repeated characters are avoided except for spaces.
-
-- **Accessibility**
-  - Keyboard-friendly interactions:
-    - `Enter` or `Space` triggers password generation when the button is focused.
-    - `Ctrl + C` copies the password.
-  - Focus states for all interactive elements.
-  
-- **Responsive Design**
-  - Works on mobile and desktop screens.
-  - Adjusts layout dynamically for smaller viewports.
-
----
-
-## 🔧 Future Improvements
-
-- Add **themes** (dark/light mode).
-- Save **password history** locally.
-- Add **password pattern options** (e.g., pronounceable, custom rules).
-
----
-
-## ⚖️ License
-
-This project is **free to use and modify** for educational purposes.
-
----
+License
+Free to use and modify for educational purposes.
