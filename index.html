@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <title>Password Generator</title>
+    <link rel="website icon" type="svg" href="Icon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure and customizable password generator">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Material Icons -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+</head>
+<body>
+
+<div class="container">
+    <h2>Password Generator</h2>
+
+    <div class="wrapper">
+
+        <!-- Password Output -->
+        <div class="input-box">
+            <input type="text" disabled placeholder="Your password will appear here">
+            <span class="material-symbols-rounded" title="Copy password" aria-label="Copy password">copy_all</span>
+        </div>
+
+        <!-- Strength Indicator -->
+        <div class="pass-indicator"></div>
+
+        <!-- Length Slider -->
+        <div class="pass-length">
+            <div class="details">
+                <label class="title">Password Length</label>
+                <span>15</span>
+            </div>
+            <input type="range" min="4" max="50" value="15">
+        </div>
+
+        <!-- Options -->
+        <div class="pass-settings">
+            <ul class="options">
+                <li class="option">
+                    <input type="checkbox" id="lowercase" checked>
+                    <label for="lowercase">Lowercase (a-z)</label>
+                </li>
+                <li class="option">
+                    <input type="checkbox" id="uppercase" checked>
+                    <label for="uppercase">Uppercase (A-Z)</label>
+                </li>
+                <li class="option">
+                    <input type="checkbox" id="numbers" checked>
+                    <label for="numbers">Numbers (0-9)</label>
+                </li>
+                <li class="option">
+                    <input type="checkbox" id="symbols">
+                    <label for="symbols">Symbols (!@#$)</label>
+                </li>
+                <li class="option">
+                    <input type="checkbox" id="spaces">
+                    <label for="spaces">Include Spaces</label>
+                </li>
+                <li class="option">
+                    <input type="checkbox" id="exc-duplicate">
+                    <label for="exc-duplicate">Exclude Duplicates</label>
+                </li>
+            </ul>
+        </div>
+
+        <button class="generate-btn">Generate Password</button>
+
+    </div>
+</div>
+
+<script src="main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+/* Password Generator Stylesheet - Modern Responsive Design with Glassmorphism */
+/* Author: Password Generator App */
+/* Features: Gradient backgrounds, smooth animations, accessibility support */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Body - Gradient Background */
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+}
+
+/* Main Container */
+.container {
+    width: 100%;
+    max-width: 450px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Header */
+.container h2 {
+    font-weight: 600;
+    font-size: 1.8rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+/* Content Wrapper */
+.wrapper {
+    padding: 2rem;
+}
+
+/* Password Input Section */
+.input-box {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+/* Password Input Field */
+.input-box input {
+    width: 100%;
+    height: 60px;
+    color: #2d3748;
+    background: #f7fafc;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    border: 2px solid #e2e8f0;
+    padding: 0 60px 0 20px;
+    transition: all 0.3s ease;
+    font-family: 'Courier New', monospace;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    text-overflow: clip;
+}
+
+/* Input Focus */
+.input-box input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Copy Icon */
+.input-box span {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #667eea;
+    font-size: 1.2rem;
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.input-box span:hover {
+    background: rgba(102, 126, 234, 0.1);
+    color: #4c51bf;
+}
+
+/* Password Strength Indicator */
+.pass-indicator {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    margin-bottom: 2rem;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+/* Indicator Bar */
+.pass-indicator::before {
+    content: "";
+    display: block;
+    height: 100%;
+    width: var(--strength-width, 50%);
+    border-radius: 3px;
+    transition: all 0.4s ease;
+}
+
+.pass-indicator.weak::before {
+    width: 30%;
+    background: linear-gradient(90deg, #fc8181, #f56565);
+}
+
+.pass-indicator.medium::before {
+    width: 60%;
+    background: linear-gradient(90deg, #f6e05e, #ecc94b);
+}
+
+.pass-indicator.strong::before {
+    width: 100%;
+    background: linear-gradient(90deg, #68d391, #48bb78);
+}
+
+/* Password Length Section */
+.pass-length {
+    margin-bottom: 2rem;
+}
+
+.pass-length .details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.pass-length .title {
+    color: #2d3748;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.pass-length span {
+    background: #667eea;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    min-width: 40px;
+    text-align: center;
+}
+
+/* Range Slider */
+.pass-length input[type="range"] {
+    width: 100%;
+    height: 8px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #e2e8f0;
+    border-radius: 4px;
+    outline: none;
+}
+
+.pass-length input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    background: #667eea;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s ease;
+}
+
+.pass-length input[type="range"]:hover::-webkit-slider-thumb {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Password Settings Section */
+.pass-settings {
+    margin-bottom: 2rem;
+}
+
+.pass-settings .title {
+    color: #2d3748;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    list-style: none;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+}
+
+.option input[type="checkbox"] {
+    display: none;
+}
+
+.option label {
+    cursor: pointer;
+    color: #4a5568;
+    font-weight: 500;
+    padding-left: 35px;
+    position: relative;
+    transition: color 0.3s ease;
+    user-select: none;
+}
+
+.option label::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background: #f7fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.option label::after {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: white;
+    text-align: center;
+    line-height: 16px;
+    font-size: 12px;
+    font-weight: bold;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.option input[type="checkbox"]:checked + label::before {
+    background: #667eea;
+    border-color: #667eea;
+}
+
+.option input[type="checkbox"]:checked + label::after {
+    opacity: 1;
+}
+
+.option input[type="checkbox"]:checked + label {
+    color: #2d3748;
+}
+
+/* Generate Button */
+.generate-btn {
+    width: 100%;
+    color: white;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 1rem 0;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.generate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.generate-btn:active {
+    transform: translateY(0);
+}
+
+.generate-btn.loading {
+    opacity: 0.7;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.generate-btn.loading::after {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    margin-left: 8px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Copy Pulse Animation */
+.input-box span.copying {
+    animation: pulse 0.6s ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container {
+        margin: 10px;
+        border-radius: 15px;
+    }
+    .wrapper {
+        padding: 1.5rem;
+    }
+    .options {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+    .container h2 {
+        font-size: 1.5rem;
+        padding: 1.5rem;
+    }
+}
+
+/* Toast notifications */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    min-width: 250px;
+    max-width: 350px;
+    background: rgba(50, 50, 50, 0.95);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.3s ease;
+    z-index: 9999;
+    font-family: 'Inter', sans-serif;
+}
+
+.toast-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast .toast-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toast .toast-close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.toast-success { background: #48bb78; }
+.toast-error { background: #f56565; }
+.toast-warning { background: #ecc94b; color: #2d3748; }
+.toast-info { background: #4299e1; }
